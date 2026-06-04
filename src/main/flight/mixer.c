@@ -375,8 +375,8 @@ static void applyMixToMotors(float motorMix[MAX_SUPPORTED_MOTORS], motorMixer_t 
         motor[i] = motorOutput;
     }
 
-    // Disarmed mode
-    if (!ARMING_FLAG(ARMED)) {
+    // Disarmed mode, or armed motor override (bypasses PID for external INDI control)
+    if (!ARMING_FLAG(ARMED) || IS_RC_MODE_ACTIVE(BOXMOTOROVERRIDEARM)) {
         for (int i = 0; i < mixerRuntime.motorCount; i++) {
             motor[i] = motor_disarmed[i];
         }

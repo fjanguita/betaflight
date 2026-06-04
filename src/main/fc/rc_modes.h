@@ -78,6 +78,7 @@ typedef enum {
     BOXSTICKCOMMANDDISABLE,
     BOXBEEPERMUTE,
     BOXREADY,
+    BOXMOTOROVERRIDEARM,    // bypass PID; apply motor_disarmed[] while armed (INDI external control)
     CHECKBOX_ITEM_COUNT
 } boxId_e;
 

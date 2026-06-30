@@ -1159,6 +1159,22 @@ static bool mspProcessOutCommand(mspDescriptor_t srcDesc, int16_t cmdMSP, sbuf_t
         }
         break;
 
+    case MSP_RAW_GYRO:
+        for (int i = 0; i < 3; i++) {
+            sbufWriteU16(dst, gyroRateDps(i));
+        }
+        break;
+
+    case MSP_RAW_ACC:
+        for (int i = 0; i < 3; i++) {
+#if defined(USE_ACC)
+            sbufWriteU16(dst, (int16_t)lrintf(acc.accADC[i] / acc.dev.acc_1G * 512.0f));
+#else
+            sbufWriteU16(dst, 0);
+#endif
+        }
+        break;
+
 case MSP_NAME:
         {
             const int nameLen = strlen(pilotConfig()->craftName);

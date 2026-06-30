@@ -288,6 +288,9 @@
 #define MSP_VTXTABLE_POWERLEVEL  138    //out message         vtxTable powerLevel data
 #define MSP_MOTOR_TELEMETRY      139    //out message         Per-motor telemetry data (RPM, packet stats, ESC temp, etc.)
 
+#define MSP_RAW_GYRO             146    //out message         gyro XYZ in deg/s (one axis per int16)
+#define MSP_RAW_ACC              147    //out message         accel XYZ in m/s² (512 counts = 1g, same resolution as MSP_RAW_IMU)
+
 #define MSP_SIMPLIFIED_TUNING             140    //out message    Simplified tuning values and enabled state
 #define MSP_SET_SIMPLIFIED_TUNING         141    //in message     Set simplified tuning positions and apply the calculated tuning
 #define MSP_CALCULATE_SIMPLIFIED_PID      142    //out message    Requests calculations of PID values based on sliders. Sends the calculated values back. But don't save anything to the firmware
